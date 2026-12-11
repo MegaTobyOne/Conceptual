@@ -389,7 +389,7 @@ If Core API compatibility changes, affected package compatibility suites should 
 
 ### Deployment model
 
-Explorer and the public landing page (`pspf-ecosystem.html` at site root, Explorer SPA under `/explorer`) build as a static bundle and deploy through GitHub Actions to VentraIP cPanel over SSH on port 2683. GitHub Pages is not used. Per ADR 0038, the first production host is `tobyharvey.online` and the test host is `test.tobyharvey.online`. The fallback SSH/SFTP hostname for VentraIP is `s04le.syd7.hostingplatform.net.au`. Test deploys are automatic from `develop`; production deploys are dispatched manually from `main` with `target=production` and require approval on the `production-web` environment.
+Explorer, the public landing page (`pspf-ecosystem.html` at site root), and the shared app privacy and support pages (`/privacy.html` and `/support.html`) build as a static bundle with the Explorer SPA under `/explorer` and deploy through GitHub Actions to VentraIP cPanel over SSH on port 2683. GitHub Pages is not used. Per ADR 0038, the first production host is `tobyharvey.online` and the test host is `test.tobyharvey.online`. The fallback SSH/SFTP hostname for VentraIP is `s04le.syd7.hostingplatform.net.au`. Test deploys are automatic from `develop`; production deploys are dispatched manually from `main` with `target=production` and require approval on the `production-web` environment.
 
 ### Explorer workflows
 
@@ -420,7 +420,7 @@ Explorer should keep deployments reversible and legible:
 - version displayed in the app footer or about screen,
 - and schema/export bundle version displayed where relevant.
 
-For VentraIP deployments, keep separate release directories and deploy keys for test and production. Deploy only `packages/explorer/dist/`, served schemas, and deliberately published `data/` bundle files that have passed deployment-safety and personal-data gates. Public PSPF and ISM reference requirements may be hosted because they are already available online; organisation-specific assessment notes, mapping rationale, local applicability notes, secrets, workspaces, and raw debug exports may not be hosted.
+For VentraIP deployments, keep separate release directories and deploy keys for test and production. Deploy only the static landing and app information pages, the Explorer and workbench builds, served schemas, and deliberately published `data/` bundle files that have passed deployment-safety and personal-data gates. Public PSPF and ISM reference requirements may be hosted because they are already available online; organisation-specific assessment notes, mapping rationale, local applicability notes, secrets, workspaces, and raw debug exports may not be hosted.
 
 ## Test strategy
 
