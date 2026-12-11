@@ -16,8 +16,16 @@ const appInfoFiles = [
   "app-info.css"
 ];
 
-await assertReadable(join(root, "pspf-ecosystem.html"));
-for (const file of appInfoFiles) await assertReadable(join(root, file));
+for (const file of ["pspf-ecosystem.html", ...appInfoFiles]) {
+  const path = join(root, file);
+  await assertReadable(path);
+  const contents = await readFile(path, "utf8");
+  assert.doesNotMatch(
+    contents,
+    /^(?:<{7}(?: .*)?|={7}|>{7}(?: .*)?|\|{7}(?: .*)?)\s*$/m,
+    `${file} contains an unresolved merge conflict marker`
+  );
+}
 await assertReadable(join(explorerDist, "index.html"));
 await assertReadable(join(workbenchDist, "index.html"));
 await assertDirectory(schemaRoot);

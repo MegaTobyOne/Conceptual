@@ -67,3 +67,17 @@ test("web release fails before replacing staging if an app information file is m
   assert.match(result.stderr, /mealspin-info\.html must exist/);
   assert.equal(await readFile(join(staged, "sentinel"), "utf8"), "keep");
 });
+
+test("web release rejects merge conflict markers before replacing staging", async (t) => {
+  const root = await fixture(t);
+  const staged = join(root, ".tmp/web-release");
+  await mkdir(staged, { recursive: true });
+  await writeFile(join(staged, "sentinel"), "keep");
+  for (const marker of ["<<<<<<< HEAD", "=======", ">>>>>>> branch", "||||||| base"]) {
+    await writeFile(join(root, "support.html"), `<main>\n${marker}\n</main>`);
+    const result = spawnSync(process.execPath, [script], { cwd: root, encoding: "utf8" });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /support\.html contains an unresolved merge conflict marker/);
+    assert.equal(await readFile(join(staged, "sentinel"), "utf8"), "keep");
+  }
+});
