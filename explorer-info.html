@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Support and privacy information for PSPF Explorer." />
+    <title>PSPF Explorer support and privacy</title>
+    <link rel="stylesheet" href="app-info.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/">Home</a>
+      <nav aria-label="App information"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+    </header>
+    <main>
+      <p class="eyebrow">App information</p>
+      <h1>PSPF Explorer</h1>
+      <p class="intro">
+        A browser app for reviewing PSPF information and working with locally authored records and Core exchange
+        bundles.
+      </p>
+      <nav class="page-nav" aria-label="On this page">
+        <a href="#support">Support</a><a href="#privacy">Privacy</a><a href="/explorer/">Open Explorer</a>
+      </nav>
+      <section id="support" class="detail-section">
+        <h2>Support</h2>
+        <h3>Getting started and troubleshooting</h3>
+        <ul>
+          <li>Try a sample bundle to explore without using real organisational data.</li>
+          <li>
+            For Core exchange, select the single master <code>bundle.json</code>; check the compatibility information if
+            import is rejected.
+          </li>
+          <li>
+            Local records belong to the browser profile where they were created. Check the original browser and profile
+            before assuming they are missing.
+          </li>
+          <li>
+            Make a local backup before clearing site data or changing devices. A publication bundle is not a full
+            backup.
+          </li>
+        </ul>
+        <p>
+          Still stuck? Email <a href="mailto:toby@tobyharvey.online">toby@tobyharvey.online</a> or
+          <a href="https://github.com/MegaTobyOne/Conceptual/issues">open the PSPF issue tracker</a>. Include your
+          browser, app version, steps and any error message using a sanitised example. Issues are public; do not attach
+          real bundles, backups or sensitive data.
+        </p>
+      </section>
+      <section id="privacy" class="detail-section">
+        <h2>Privacy</h2>
+        <h3>What stays in your browser</h3>
+        <p>
+          Browser-local authoring records are stored in the current browser profile using IndexedDB. They can include
+          assessment, risk, action and evidence information you enter or import. Clearing site data, changing profiles
+          or losing the device can remove access to them.
+        </p>
+        <h3>Files and sharing</h3>
+        <p>
+          Backups and imported or exported files are separate copies under your control and may contain sensitive
+          information. Store them securely and review them before sharing. Core publication bundles apply field-level
+          redaction; restricted personal fields are excluded, but a publication bundle is not a lossless backup.
+        </p>
+        <p>
+          Explorer is loaded from a website; normal hosting and browser practices apply to requests for the app. If you
+          use GitHub for support, GitHub handles the information you submit under its own privacy practices.
+        </p>
+      </section>
+    </main>
+    <footer><a href="support.html">All app support</a><a href="privacy.html">All app privacy</a></footer>
+  </body>
+</html>

@@ -389,7 +389,7 @@ If Core API compatibility changes, affected package compatibility suites should 
 
 ### Deployment model
 
-Explorer, the public landing page (`pspf-ecosystem.html` at site root), and the shared app privacy and support pages (`/privacy.html` and `/support.html`) build as a static bundle with the Explorer SPA under `/explorer` and deploy through GitHub Actions to VentraIP cPanel over SSH on port 2683. GitHub Pages is not used. Per ADR 0038, the first production host is `tobyharvey.online` and the test host is `test.tobyharvey.online`. The fallback SSH/SFTP hostname for VentraIP is `s04le.syd7.hostingplatform.net.au`. Test deploys are automatic from `develop`; production deploys are dispatched manually from `main` with `target=production` and require approval on the `production-web` environment.
+Explorer, the public landing page (`pspf-ecosystem.html` at site root), the shared app privacy and support pages (`/privacy.html` and `/support.html`), and the linked Explorer, Mealspin and Atlas information pages build as a static bundle with the Explorer SPA under `/explorer` and deploy through GitHub Actions to VentraIP cPanel over SSH on port 2683. GitHub Pages is not used. Per ADR 0038, the first production host is `tobyharvey.online` and the test host is `test.tobyharvey.online`. The fallback SSH/SFTP hostname for VentraIP is `s04le.syd7.hostingplatform.net.au`. Test deploys are automatic from `develop`; production deploys are dispatched manually from `main` with `target=production` and require approval on the `production-web` environment.
 
 ### Explorer workflows
 

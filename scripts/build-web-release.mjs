@@ -7,7 +7,14 @@ const outputRoot = join(root, ".tmp", "web-release");
 const explorerDist = join(root, "packages", "explorer", "dist");
 const workbenchDist = join(root, "packages", "workbench", "dist");
 const schemaRoot = join(root, "schemas", "explorer-bundle");
-const appInfoFiles = ["privacy.html", "support.html", "app-info.css"];
+const appInfoFiles = [
+  "privacy.html",
+  "support.html",
+  "explorer-info.html",
+  "mealspin-info.html",
+  "atlas-info.html",
+  "app-info.css"
+];
 
 await assertReadable(join(root, "pspf-ecosystem.html"));
 for (const file of appInfoFiles) await assertReadable(join(root, file));

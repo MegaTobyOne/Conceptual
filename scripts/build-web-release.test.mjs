@@ -8,7 +8,14 @@ import test from "node:test";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const script = join(repoRoot, "scripts", "build-web-release.mjs");
-const appInfoFiles = ["privacy.html", "support.html", "app-info.css"];
+const appInfoFiles = [
+  "privacy.html",
+  "support.html",
+  "explorer-info.html",
+  "mealspin-info.html",
+  "atlas-info.html",
+  "app-info.css"
+];
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), "pspf-web-release-test-"));
@@ -36,6 +43,17 @@ test("web release stages linked app information pages and their stylesheet", asy
   const landing = await readFile(join(staged, "index.html"), "utf8");
   assert.match(landing, /href="\/privacy\.html"/);
   assert.match(landing, /href="\/support\.html"/);
+  for (const file of ["support.html", "explorer-info.html", "mealspin-info.html", "atlas-info.html"]) {
+    assert.match(await readFile(join(staged, file), "utf8"), /href="mailto:toby@tobyharvey\.online"/);
+  }
+  for (const index of ["support", "privacy"]) {
+    const html = await readFile(join(staged, `${index}.html`), "utf8");
+    for (const app of ["explorer", "mealspin", "atlas"]) {
+      assert.match(html, new RegExp(`href="${app}-info\\.html#${index}"`));
+      const detail = await readFile(join(staged, `${app}-info.html`), "utf8");
+      assert.match(detail, new RegExp(`id="${index}"`));
+    }
+  }
 });
 
 test("web release fails before replacing staging if an app information file is missing", async (t) => {
@@ -43,9 +61,9 @@ test("web release fails before replacing staging if an app information file is m
   const staged = join(root, ".tmp/web-release");
   await mkdir(staged, { recursive: true });
   await writeFile(join(staged, "sentinel"), "keep");
-  await rm(join(root, "support.html"));
+  await rm(join(root, "mealspin-info.html"));
   const result = spawnSync(process.execPath, [script], { cwd: root, encoding: "utf8" });
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /support\.html must exist/);
+  assert.match(result.stderr, /mealspin-info\.html must exist/);
   assert.equal(await readFile(join(staged, "sentinel"), "utf8"), "keep");
 });
