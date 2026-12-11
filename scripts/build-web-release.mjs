@@ -7,8 +7,10 @@ const outputRoot = join(root, ".tmp", "web-release");
 const explorerDist = join(root, "packages", "explorer", "dist");
 const workbenchDist = join(root, "packages", "workbench", "dist");
 const schemaRoot = join(root, "schemas", "explorer-bundle");
+const appInfoFiles = ["privacy.html", "support.html", "app-info.css"];
 
 await assertReadable(join(root, "pspf-ecosystem.html"));
+for (const file of appInfoFiles) await assertReadable(join(root, file));
 await assertReadable(join(explorerDist, "index.html"));
 await assertReadable(join(workbenchDist, "index.html"));
 await assertDirectory(schemaRoot);
@@ -19,6 +21,7 @@ await mkdir(outputRoot, { recursive: true });
 const ecosystemHtml = await readFile(join(root, "pspf-ecosystem.html"), "utf8");
 await writeFile(join(outputRoot, "index.html"), ecosystemHtml, "utf8");
 await writeFile(join(outputRoot, "pspf-ecosystem.html"), ecosystemHtml, "utf8");
+for (const file of appInfoFiles) await cp(join(root, file), join(outputRoot, file));
 await cp(explorerDist, join(outputRoot, "explorer"), { recursive: true });
 await cp(workbenchDist, join(outputRoot, "workbench"), { recursive: true });
 await cp(schemaRoot, join(outputRoot, "schemas", "explorer-bundle"), { recursive: true });
@@ -61,7 +64,9 @@ await writeFile(
   "utf8"
 );
 
-console.log("ok web release staged at .tmp/web-release with root page, /explorer, /workbench, and schemas");
+console.log(
+  "ok web release staged at .tmp/web-release with root page, app information pages, /explorer, /workbench, and schemas"
+);
 
 async function assertReadable(path) {
   try {
