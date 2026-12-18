@@ -2,6 +2,8 @@
 
 Status: **implemented**
 
+> **Historical gate record:** PSPF is retired under [ADR 0105](adr/0105-pspf-product-retirement-and-archive.md). These gates describe the former product and its release evidence; passing them does not authorise a PSPF product release or establish that the unfinished owner trial passed. Retirement-release checks and remaining operational actions are recorded in the [retirement checklist](docs/retirement-checklist.md).
+
 ## Purpose
 
 This specification defines measurable acceptance criteria and release gates for PSPF v0.1 and v1. It closes the gap between descriptive design intent and verifiable delivery outcomes.
@@ -864,6 +866,8 @@ These are acceptance candidates until their owning slices supply tests and actua
 5. **Plan of Action context gate**: Workshop Plan of Action reads local Pub team-date items only when `includeInPlan` is true, renders them as optional schedule context, and shows nearby action-date conflict cues without writing Pub data or publishing it to Explorer.
 6. **Deferred-scope gate**: v1.41 does not add Pub publication, calendar sync, automatic conflict resolution, notifications, Pub roster/performance-management workflows, post-quantum encrypted bundle envelopes, or new schema-bearing Explorer bundle fields.
 7. **Regression gate**: `e2e:v1.41`, `check:ux-coverage`, `check:gates`, `package:check`, `validate:debug-workspace`, `lint`, `check:release-candidate`, and `typecheck` pass.
+
+Post-quantum protection for master JSON bundles is explicitly on hold. Do not implement a post-quantum encrypted master-bundle envelope without a separate accepted decision. If revisited, design post-quantum protection for master JSON bundles as an envelope around the existing master bundle and evaluate post-quantum encrypted bundle envelopes without changing the publication contract.
 
 ### v1.42 candidate gates (T0-T2 remediation foundation)
 

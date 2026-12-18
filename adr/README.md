@@ -113,10 +113,11 @@ This directory holds ADRs for the PSPF ecosystem. ADRs are short, dated, numbere
 | 0098 | Workshop Risk overhaul: contract and interaction baseline                            | accepted                                                                                                     |
 | 0099 | Commitment-led operating model: Phase 0 baseline                                     | accepted                                                                                                     |
 | 0100 | v1.76 UX outcome evidence instrument                                                 | accepted; journey-cost release ratchet retired by ADR 0101 D7                                                |
-| 0101 | Product reframe: the manager's three jobs                                            | accepted                                                                                                     |
-| 0102 | Browser-first workbench supersedes the VS Code extensions                            | accepted; matter-centred amendment 2026-10-08; D8(i) amended 2026-10-10; D8(ii) parity amended 2026-10-11    |
+| 0101 | Product reframe: the manager's three jobs                                            | superseded by [ADR 0105](0105-pspf-product-retirement-and-archive.md)                                        |
+| 0102 | Browser-first workbench supersedes the VS Code extensions                            | superseded by [ADR 0105](0105-pspf-product-retirement-and-archive.md); historical amendments retained        |
 | 0103 | v1.77 workbench first slice: matter capture, dossier and recovery                    | accepted 2026-10-10                                                                                          |
 | 0104 | Workbench register prototype: extension independence                                 | accepted 2026-10-10; v1.78.0 W1 implemented and automated readiness passed; owner independence cycle pending |
+| 0105 | Retire and archive the PSPF product                                                  | accepted 2026-12-18; operational closeout pending                                                            |
 
 ## Template
 

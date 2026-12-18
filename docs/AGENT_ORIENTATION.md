@@ -1,6 +1,11 @@
 # Agent Orientation
 
-Status: implemented
+Status: reference
+
+This orientation describes the retained source tree. The PSPF product is
+retired under [ADR 0105](../adr/0105-pspf-product-retirement-and-archive.md);
+only retirement closeout, preservation, and safety work is authorised. Use the
+[retirement checklist](retirement-checklist.md) for current actions.
 
 Use this short map before loading large root specifications. The goal is to find the smallest owning surface, nearby test, and authoritative spec for the task.
 

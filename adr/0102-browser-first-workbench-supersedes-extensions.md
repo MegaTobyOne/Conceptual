@@ -1,6 +1,6 @@
 # 0102 — Browser-first workbench supersedes the VS Code extensions
 
-- Status: accepted
+- Status: superseded by ADR 0105
 - Date: 2026-10-05
 - Amended: 2026-10-08 (owner acceptance of the matter-centred first-slice recommendations); 2026-10-10 (D8(i) freeze wording); 2026-10-11 (D8(ii) parity scope, see below)
 - Supersedes: ADR 0001 (product set), ADR 0007 (extension packaging and trust registry), ADR 0013 §Repos as it applies to extension packages, ADR 0015 (Item Detail WebviewPanel), ADR 0078 (Assurance extension boundary), ADR 0084 §"dual surface" (Explorer becomes the only surface), ADR 0096/0097 surface budgets

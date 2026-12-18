@@ -1,7 +1,9 @@
 # PSPF Grand Plan
 
-Status: **active — planning authority for product design, remediation and connected-capability programmes**
-Last updated: 2026-10-11 (W1 v1.78.0 implementation and automated release readiness passed, 20/20 gates; owner walkthrough, real-register cutover and independence cycle remain outstanding)
+Status: **reference — retired historical plan; superseded by ADR 0105**
+Last updated: 2026-12-18 (the PSPF product was retired by ADR 0105; the W2 owner trial and cutover were not completed)
+
+> **Retired project record:** This plan no longer authorises product work or releases. Its roadmap, gates, and delivery status are preserved as they stood before retirement; do not treat them as current instructions or as evidence that the planned W2 trial passed. See [ADR 0105](adr/0105-pspf-product-retirement-and-archive.md) and the [retirement checklist](docs/retirement-checklist.md).
 
 ## Purpose
 

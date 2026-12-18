@@ -2,6 +2,8 @@
 
 Status: **partial**
 
+> **Historical pipeline record:** PSPF is retired under [ADR 0105](adr/0105-pspf-product-retirement-and-archive.md). The release and hosting procedures below describe the former product. The retirement web artefact is built by `build:web-release`; follow the [retirement checklist](docs/retirement-checklist.md) for the remaining human and hosting actions. Do not treat this specification as authorization to publish extensions or restore retired applications.
+
 ## Clean-Start Packaging Review (2026-09-26)
 
 The [workbench design brief](pspf-design-spec.md#clean-start-workbench-design-brief) evaluates one installed extension with modular Core, Workshop, Assurance, commercial and organisational capabilities. This is a design candidate, not a changed release topology: five VSIX packages and the separate Explorer deployment remain current.

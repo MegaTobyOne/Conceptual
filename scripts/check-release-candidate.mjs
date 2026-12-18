@@ -864,12 +864,23 @@ if (/^1\.14\.\d+$/.test(expectedVersion)) {
       `Explorer local-authoring v1.14 check should mention ${requiredText}`
     );
   }
+  const webReleaseWorkflow = await readFile(join(root, ".github/workflows/web-release.yml"), "utf8");
+  assert.match(
+    webReleaseWorkflow,
+    /include-hidden-files:\s*true/,
+    "web release artifact upload must retain the hidden .htaccess file"
+  );
   const deployAction = await readFile(join(root, ".github/actions/ventraip-deploy/action.yml"), "utf8");
   for (const requiredText of [
-    "explorer/index.html",
+    "pspf-retired/index.html",
+    "required_path in index.html pspf-retired/index.html .htaccess schemas/explorer-bundle",
     "schemas/explorer-bundle",
     "refusing to deploy an empty release",
-    "$DOCROOT/explorer/index.html",
+    'test ! -e "$DOCROOT/explorer/index.html"',
+    'test ! -e "$DOCROOT/workbench/index.html"',
+    'test -f "$DOCROOT/.htaccess"',
+    "smoke_redirect",
+    "X-Content-Type-Options Referrer-Policy X-Frame-Options Permissions-Policy Content-Security-Policy",
     "cPanel subdomain document root points somewhere else"
   ]) {
     assert.equal(deployAction.includes(requiredText), true, `VentraIP deploy guard should mention ${requiredText}`);

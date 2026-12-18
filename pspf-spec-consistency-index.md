@@ -1,6 +1,12 @@
 # PSPF Spec Consistency Index
 
-Status: **implemented**
+Status: **reference**
+
+This index records the specification ownership and product direction before
+retirement. It is preserved for archival research, not as current product
+guidance. [ADR 0105](adr/0105-pspf-product-retirement-and-archive.md) ends the
+PSPF product; see the [retirement checklist](docs/retirement-checklist.md) for
+remaining operational closeout.
 
 ## Purpose
 
