@@ -116,9 +116,9 @@ jobs:
       - name: Personal-data gate
         run: pnpm run check:personal-data:run
 
-      - name: Release readiness
+      - name: Retirement checks
         if: steps.target.outputs.target == 'production'
-        run: pnpm run release:readiness:run
+        run: pnpm run check:spec-drift && pnpm run check:adr-coverage && pnpm run lint:au:run
 
       - name: Set release id
         id: release

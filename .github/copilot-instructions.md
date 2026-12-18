@@ -1,30 +1,27 @@
-# PSPF Repository Instructions
+# PSPF Repository Archive Instructions
 
-This repository implements the PSPF product ecosystem at v1.78.0: five frozen VS Code extensions, a unified Explorer web app, the browser workbench, shared packages, schemas, release tooling, and governing specifications. Keep agent guidance concise and link to the specs rather than repeating them.
+**Retired project.** ADR 0105 supersedes the product direction. The W2 owner trial, real-register cutover, and keep judgement were not completed; do not describe them as passed. The roadmap and implementation guidance below are historical records, not authorization for new product work.
 
-## Current Direction (2026-10-11)
+Only make changes required to complete the [retirement checklist](../docs/retirement-checklist.md), preserve or verify the source archive, or maintain applicable privacy and security controls. Do not create PSPF features/releases or restart paused programmes. Do not deploy, deprecate Marketplace listings, archive GitHub, alter credentials, or manipulate operator data without explicit owner authorization and the required preservation checks.
 
-- The product is being reframed around the manager's three jobs — J1 capture from conversation, J2 answer ad hoc requests fast, J3 run the team — and towards one browser single-page application that replaces the five VS Code extensions. Read `adr/0101-product-reframe-managers-three-jobs.md`, `adr/0102-browser-first-workbench-supersedes-extensions.md` and `pspf-grand-plan.md` §"Product reframe and browser-first direction (2026-10-05)" before any product, roadmap or architecture work.
-- Both ADRs were **accepted 2026-10-05**. The five extensions and dual-mode Explorer remain the shipped product until staged retirement completes; no extension is frozen or deleted ahead of ADR 0102 D8.
-- C2–C6, O1–O3, the clean-start workbench design phases and the website/brand brief are **paused** (reason "superseded design centre"); do not resume a slice until its remaining behaviours have a destination or are recorded as no longer required. C0 and C1 are complete.
-- Do not start new extension features, new Workshop commands, new Explorer entity routes or new surface-budget work. The browser first slice (ADR 0103, v1.77.0) and register prototype (accepted ADR 0104, v1.78.0) are implemented; automated release readiness passed 20/20 gates. ADR 0102 D8(ii) now accepts the ADR 0104 owner-marked parity; deferred W4+ capabilities are not retirement prerequisites. The next phase is the held W2 owner independence cycle, pending walkthrough, real-register migration review, cutover and trial controls. D8(iv) retirement follows only if W2 yields a keep judgement and required exports are complete. Follow the active sequence in `pspf-grand-plan.md`.
-- Tenant AI is in scope on the ADR 0101 D4 ladder; public models via personal keys remain out of scope. Every AI output is draft-and-confirm with recorded provenance.
-- Team sharing is a requirement under the reframe; redaction applies at the team boundary. The invariants below still govern anything that leaves that boundary.
+## Historical direction (2026-10-11)
 
-## First Checks
+The following records describe the product direction before retirement: manager's three jobs, the browser Workbench, the frozen VS Code extensions, paused programmes, tenant-AI ladder, and team-sharing requirements. ADR 0105 is now the current product decision. The five extensions, Explorer, and Workbench are preserved as historical source and are removed from the prepared retirement web artefact.
 
-- For routine code changes, start with `docs/AGENT_ORIENTATION.md` to identify the smallest owning file, test, and spec before loading larger root specifications.
-- Read `pspf-grand-plan.md` before roadmap, remediation, Graph, AI, assurance-publishing, CI, diagnostics, or release-sequencing work. It is the active forward plan; its first section records the 2026-10-05 reframe and the paused streams.
-- Use `pspf-spec-consistency-index.md` to find the owner spec for a topic before changing architecture, schema, API, workflow, publication policy, or pipeline behaviour.
-- Read `pspf-acceptance-and-quality-gates.md` before claiming a slice is done.
+## Archive checks
+
+- Use `README.md` and ADR 0105 for the retirement decision and current status.
+- Use `docs/retirement-checklist.md` for outstanding closeout actions; unchecked actions are not complete.
+- Treat `pspf-grand-plan.md` and `pspf-spec-consistency-index.md` as historical records, not active plans.
+- Preserve existing privacy, publication, and data-safety controls in any authorized archival change.
 - Read `pspf-developer-pipeline-spec.md` before branch, promotion, release, CI, GitHub Actions, Marketplace, or web deployment work.
 - Read `pspf-security-redaction-controls.md` and `adr/0005-redaction-default-deny.md` before changing exported, published, AI, Graph, Office, assurance, or externally visible data.
 - Superseded host-specific records are archived under `docs/history/`; retained authoritative contracts remain at the repo root and `adr/`.
 
-## Current Workspace
+## Archived workspace inventory
 
 - Package manager: pnpm workspaces, pinned by `packageManager` in `package.json`.
-- Current repo version: `1.78.0`; all workspace packages are expected to remain version-aligned. The extensions are frozen and not republished (ADR 0102 D8(i) amendment); `packages/workbench` (`pspf-workbench`) is the browser-first workbench and register authoring surface under ADRs 0103/0104.
+- Last repository version: `1.78.0`; package and extension details below describe the retained source, not shipped or supported surfaces.
 - Shipped VS Code extensions:
   - `packages/core` (`pspf-core`) — local system of record, workspace bootstrap, validation, snapshots, import/export, and Core command API.
   - `packages/assurance` (`pspf-assurance`) — assurance evidence and pentest-workbench surface.
@@ -46,9 +43,11 @@ This repository implements the PSPF product ecosystem at v1.78.0: five frozen VS
 - Test all package tests: `pnpm test`.
 - Full release readiness: `pnpm run release:readiness`.
 
-## Governing Specs
+## Governing records (historical)
 
-- `pspf-grand-plan.md` for the active remediation and connected-capability sequence.
+- `adr/0105-pspf-product-retirement-and-archive.md` for the current retirement decision.
+- `docs/retirement-checklist.md` for closeout and domain-reuse prerequisites.
+- `pspf-grand-plan.md` for the former remediation and connected-capability sequence.
 - `adr/0013-monorepo-source-layout.md` for repository layout and tooling.
 - `pspf-invariants.md` for machine-checkable names, paths, versions, privacy invariants, and publication rules.
 - `pspf-glossary.md` for terminology, AU-English spelling, and UI labels.

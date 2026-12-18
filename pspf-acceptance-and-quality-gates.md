@@ -2,6 +2,8 @@
 
 Status: **implemented**
 
+> **Historical gate record:** PSPF is retired under [ADR 0105](adr/0105-pspf-product-retirement-and-archive.md). These gates describe the former product and its release evidence; passing them does not authorise a PSPF product release or establish that the unfinished owner trial passed. Retirement-release checks and remaining operational actions are recorded in the [retirement checklist](docs/retirement-checklist.md).
+
 ## Purpose
 
 This specification defines measurable acceptance criteria and release gates for PSPF v0.1 and v1. It closes the gap between descriptive design intent and verifiable delivery outcomes.

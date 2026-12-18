@@ -866,10 +866,11 @@ if (/^1\.14\.\d+$/.test(expectedVersion)) {
   }
   const deployAction = await readFile(join(root, ".github/actions/ventraip-deploy/action.yml"), "utf8");
   for (const requiredText of [
-    "explorer/index.html",
+    "pspf-retired/index.html",
     "schemas/explorer-bundle",
     "refusing to deploy an empty release",
-    "$DOCROOT/explorer/index.html",
+    'test ! -e "$DOCROOT/explorer/index.html"',
+    'test ! -e "$DOCROOT/workbench/index.html"',
     "cPanel subdomain document root points somewhere else"
   ]) {
     assert.equal(deployAction.includes(requiredText), true, `VentraIP deploy guard should mention ${requiredText}`);

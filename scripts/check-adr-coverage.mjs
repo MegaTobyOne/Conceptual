@@ -422,6 +422,13 @@ const coverage = [
     "check:spec-drift",
     "lint:au",
     "check:adr-coverage"
+  ]),
+  adr("0105-pspf-product-retirement-and-archive.md", "automated", [
+    "build:web-release",
+    "check:deployment-safety:run",
+    "check:spec-drift",
+    "lint:au",
+    "check:adr-coverage"
   ])
 ];
 

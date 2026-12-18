@@ -1,10 +1,10 @@
 # Decision Register
 
-Status: active
+Status: retired; retained as a historical decision record
 
-Last reviewed: 2026-10-11 (ADR 0102 D8(ii) amended to accept ADR 0104 owner-marked parity; W1 v1.78.0 automated readiness passed 20/20; owner walkthrough and W2 D8(iii) remain pending; repository v1.78.0).
+Last reviewed: 2026-12-18 (PSPF product retirement accepted in ADR 0105; W2 was not completed).
 
-This register records product decisions, not delivery claims. The [grand plan](../pspf-grand-plan.md) owns implementation sequencing; accepted ADRs still govern the current architecture. The [design specification](../pspf-design-spec.md) and [course-correction plan](course-correction-plan.md) carry the detailed design work.
+This register is a historical record, not current product guidance. ADR 0105 ends the PSPF product and supersedes the active direction recorded below; the [retirement checklist](retirement-checklist.md) owns remaining closeout actions. Historical decision and delivery statements below are retained as dated records and do not mean the workbench trial or cutover was completed.
 
 ## Product Reframe And Browser-First Direction (2026-10-05)
 

@@ -2,6 +2,8 @@
 
 Status: **reference**
 
+> **Historical test and cancelled plan:** The v1.78.0 synthetic results below remain valid as dated test evidence. The owner walkthrough, real-register cutover, and W2 fortnight trial were not performed; W2 and its dependent W3 plan were cancelled by [ADR 0105](adr/0105-pspf-product-retirement-and-archive.md). Do not execute the trial procedure below as current work. See the [retirement checklist](docs/retirement-checklist.md) for current closeout actions.
+
 ## Workbench Register Acceptance (v1.78.0, ADR 0104)
 
 Automated checkpoint, 2026-10-11. These are synthetic Playwright and unit checks, not a product-owner walkthrough or workplace trial.
@@ -18,7 +20,7 @@ Automated checkpoint, 2026-10-11. These are synthetic Playwright and unit checks
 
 The full `pnpm run release:readiness` run passed on 2026-10-11: **20/20 gates** in `.tmp/release-readiness/v1.78.0-readiness-report.md`, with the full log in `.tmp/release-readiness/v1.78.0-validation.log`. Automated evidence does not authorise a real-data cutover or production release.
 
-Remaining owner steps:
+Historical owner steps (not completed; superseded by ADR 0105):
 
 1. Complete a keyboard and 200% walkthrough of the ported parity set and record any missing behaviour.
 2. Store Core, Shop and Pub backups in the organisation-approved location; migrate the real SQLite register and record the cutover date.
@@ -29,7 +31,7 @@ The legacy workflow below is retained for frozen-extension regression reference.
 
 ## W2 Execution Plan: Owner Independence Cycle
 
-Prepared 2026-10-11. **Status: preparation only; real-use entry gates remain open.** W2 is the next planned phase, governed by ADR 0104 §6.2 and ADR 0102 D8(iii), with the protocol in the [grand plan](pspf-grand-plan.md#w0-owner-trial-protocol-on-hold-becomes-the-d8iii-independence-cycle). It has no release version allocation. This plan implements that protocol without adding product scope or approving cutover. The owner performs the workplace activities; agents can validate synthetic behaviour and organise anonymised evidence, not substitute for the owner.
+Prepared 2026-10-11. **Status: cancelled before execution by ADR 0105.** The owner independence-cycle procedure below is preserved as historical planning evidence only; it is not a current instruction or authorization for real-register migration or cutover.
 
 ### Scope And Deliverables
 

@@ -71,7 +71,7 @@ runs:
           echo "Source directory $SOURCE_DIR not found" >&2
           exit 1
         fi
-        for required_path in index.html explorer/index.html schemas/explorer-bundle; do
+        for required_path in index.html pspf-retired/index.html schemas/explorer-bundle; do
           if [[ ! -e "$SOURCE_DIR/$required_path" ]]; then
             echo "Source directory $SOURCE_DIR is missing required web artefact: $required_path" >&2
             find "$SOURCE_DIR" -maxdepth 3 -print >&2
@@ -168,20 +168,28 @@ runs:
         }
         run_remote "Create release and docroot directories" "mkdir -p \"$APP_DIR/releases/$RELEASE_ID\" \"$DOCROOT\""
         run_local "Upload release artefact" rsync -azv --delete -e "ssh $SSH_OPTS" "$SOURCE_DIR/" "$SSH_USER@$SSH_HOST:$APP_DIR/releases/$RELEASE_ID/"
-        run_remote "Verify uploaded release artefact" "test -f \"$APP_DIR/releases/$RELEASE_ID/index.html\" && test -f \"$APP_DIR/releases/$RELEASE_ID/explorer/index.html\" && test -d \"$APP_DIR/releases/$RELEASE_ID/schemas/explorer-bundle\""
+        run_remote "Verify uploaded release artefact" "test -f \"$APP_DIR/releases/$RELEASE_ID/index.html\" && test -f \"$APP_DIR/releases/$RELEASE_ID/pspf-retired/index.html\" && test -d \"$APP_DIR/releases/$RELEASE_ID/schemas/explorer-bundle\""
         run_remote "Publish release to docroot" "set -e; cd \"$APP_DIR\"; ln -sfn \"releases/$RELEASE_ID\" current; rsync -a --delete$RSYNC_PROTECT_ARGS current/ \"$DOCROOT\"/; find \"$DOCROOT\" -type d -exec chmod 755 {} \; ; find \"$DOCROOT\" -type f -exec chmod 644 {} \;"
-        run_remote "Verify docroot artefact" "test -f \"$DOCROOT/index.html\" && test -f \"$DOCROOT/explorer/index.html\" && test -d \"$DOCROOT/schemas/explorer-bundle\" && printf 'DOCROOT files: '; find \"$DOCROOT\" -maxdepth 2 -type f | wc -l"
+        run_remote "Verify docroot artefact" "test -f \"$DOCROOT/index.html\" && test -f \"$DOCROOT/pspf-retired/index.html\" && test -d \"$DOCROOT/schemas/explorer-bundle\" && test ! -e \"$DOCROOT/explorer/index.html\" && test ! -e \"$DOCROOT/workbench/index.html\" && printf 'DOCROOT files: '; find \"$DOCROOT\" -maxdepth 2 -type f | wc -l"
         smoke_url() {
           local url="$1"
           local status
           status="$(curl --silent --show-error --location --max-time 30 --output /dev/null --write-out '%{http_code}' "$url" || true)"
           if [[ "$status" != "200" ]]; then
             echo "Smoke test failed for $url: HTTP $status" >&2
-            echo "Remote DOCROOT is $DOCROOT. The deploy artefact exists there, so HTTP 404 usually means the cPanel subdomain document root points somewhere else." >&2
+            echo "Remote DOCROOT is $DOCROOT. The retirement artefact exists there, so HTTP 404 usually means the cPanel subdomain document root points somewhere else." >&2
             ssh $SSH_OPTS "$SSH_USER@$SSH_HOST" "printf 'DOCROOT listing for %s:\n' \"$DOCROOT\"; find \"$DOCROOT\" -maxdepth 2 -mindepth 1 -print | sed -n '1,80p'" >&2 || true
             exit 1
           fi
         }
         smoke_url "$SITE_URL"
+        smoke_url "$SITE_URL/pspf-retired/"
+        smoke_url "$SITE_URL/support.html"
+        smoke_url "$SITE_URL/privacy.html"
+        smoke_url "$SITE_URL/atlas-info.html"
+        smoke_url "$SITE_URL/mealspin-info.html"
         smoke_url "$SITE_URL/explorer/"
+        smoke_url "$SITE_URL/workbench/"
+        smoke_url "$SITE_URL/explorer-info.html"
+        smoke_url "$SITE_URL/schemas/explorer-bundle/1.17.0/manifest.schema.json"
         echo "Deployed release $RELEASE_ID to $SITE_URL"

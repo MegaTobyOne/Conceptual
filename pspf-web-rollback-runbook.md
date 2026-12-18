@@ -2,6 +2,8 @@
 
 Status: **partial**
 
+> **Retirement warning:** The PSPF product is retired under [ADR 0105](adr/0105-pspf-product-retirement-and-archive.md). This runbook describes the former landing page and Explorer deployment. Do not restore an application-bearing release after retirement without explicit owner approval. Use the [retirement checklist](docs/retirement-checklist.md) for retirement deployment and verification.
+
 ## Purpose
 
 Restore `tobyharvey.online` or `test.tobyharvey.online` to a previous static web release after a bad deploy, broken route, header issue, or accidental content problem.

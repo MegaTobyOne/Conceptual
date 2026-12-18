@@ -4,19 +4,17 @@ import { join } from "node:path";
 
 const root = process.cwd();
 const outputRoot = join(root, ".tmp", "web-release");
-const explorerDist = join(root, "packages", "explorer", "dist");
-const workbenchDist = join(root, "packages", "workbench", "dist");
 const schemaRoot = join(root, "schemas", "explorer-bundle");
-const appInfoFiles = [
+const siteFiles = [
+  "pspf-retired.html",
   "privacy.html",
   "support.html",
-  "explorer-info.html",
   "mealspin-info.html",
   "atlas-info.html",
   "app-info.css"
 ];
 
-for (const file of ["pspf-ecosystem.html", ...appInfoFiles]) {
+for (const file of siteFiles) {
   const path = join(root, file);
   await assertReadable(path);
   const contents = await readFile(path, "utf8");
@@ -26,38 +24,20 @@ for (const file of ["pspf-ecosystem.html", ...appInfoFiles]) {
     `${file} contains an unresolved merge conflict marker`
   );
 }
-await assertReadable(join(explorerDist, "index.html"));
-await assertReadable(join(workbenchDist, "index.html"));
 await assertDirectory(schemaRoot);
 
 await rm(outputRoot, { recursive: true, force: true });
 await mkdir(outputRoot, { recursive: true });
 
-const ecosystemHtml = await readFile(join(root, "pspf-ecosystem.html"), "utf8");
-await writeFile(join(outputRoot, "index.html"), ecosystemHtml, "utf8");
-await writeFile(join(outputRoot, "pspf-ecosystem.html"), ecosystemHtml, "utf8");
-for (const file of appInfoFiles) await cp(join(root, file), join(outputRoot, file));
-await cp(explorerDist, join(outputRoot, "explorer"), { recursive: true });
-await cp(workbenchDist, join(outputRoot, "workbench"), { recursive: true });
+const retirementHtml = await readFile(join(root, "pspf-retired.html"), "utf8");
+await writeFile(join(outputRoot, "index.html"), retirementHtml, "utf8");
+await writeFile(join(outputRoot, "pspf-ecosystem.html"), retirementHtml, "utf8");
+await mkdir(join(outputRoot, "pspf-retired"), { recursive: true });
+await writeFile(join(outputRoot, "pspf-retired", "index.html"), retirementHtml, "utf8");
+for (const file of siteFiles.filter((file) => file !== "pspf-retired.html")) {
+  await cp(join(root, file), join(outputRoot, file));
+}
 await cp(schemaRoot, join(outputRoot, "schemas", "explorer-bundle"), { recursive: true });
-
-// Guard rail (ADR 0084, Phase E cutover complete): the staged /explorer must be
-// the unified Vite/Lit Explorer with its published sample bundles.
-const stagedIndex = await readFile(join(outputRoot, "explorer", "index.html"), "utf8");
-assert.equal(stagedIndex.includes("<pspf-app>"), true, "staged Explorer must be the unified Lit app (ADR 0084)");
-assert.equal(stagedIndex.includes('lang="en-AU"'), true, "staged Explorer must declare AU-English locale");
-await assertDirectory(join(outputRoot, "explorer", "assets"));
-
-const stagedWorkbench = await readFile(join(outputRoot, "workbench", "index.html"), "utf8");
-assert.equal(
-  stagedWorkbench.includes("<pspf-workbench>"),
-  true,
-  "staged workbench must mount <pspf-workbench> (ADR 0103)"
-);
-await assertDirectory(join(outputRoot, "workbench", "assets"));
-await assertReadable(join(outputRoot, "explorer", "sample-bundle-enterprise.json"));
-await assertReadable(join(outputRoot, "explorer", "sample-bundle-home.json"));
-await assertReadable(join(outputRoot, "explorer", "sample-bundle.json"));
 
 await writeFile(
   join(outputRoot, ".htaccess"),
@@ -71,8 +51,8 @@ await writeFile(
     "",
     "<IfModule mod_rewrite.c>",
     "  RewriteEngine On",
-    "  RewriteRule ^explorer$ /explorer/ [R=302,L]",
-    "  RewriteRule ^workbench$ /workbench/ [R=302,L]",
+    "  RewriteRule ^(?:explorer|workbench)(?:/.*)?$ /pspf-retired/ [R=302,L,NC]",
+    "  RewriteRule ^explorer-info\\.html$ /pspf-retired/ [R=302,L,NC]",
     "</IfModule>",
     ""
   ].join("\n"),
@@ -80,7 +60,7 @@ await writeFile(
 );
 
 console.log(
-  "ok web release staged at .tmp/web-release with root page, app information pages, /explorer, /workbench, and schemas"
+  "ok retirement web release staged at .tmp/web-release with retirement notices, app information pages, and schemas"
 );
 
 async function assertReadable(path) {
