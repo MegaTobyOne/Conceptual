@@ -118,7 +118,7 @@ jobs:
 
       - name: Retirement checks
         if: steps.target.outputs.target == 'production'
-        run: pnpm run check:spec-drift && pnpm run check:adr-coverage && pnpm run lint:au:run
+        run: pnpm run check:spec-drift && pnpm run check:adr-coverage && pnpm run lint:au
 
       - name: Set release id
         id: release
@@ -129,6 +129,7 @@ jobs:
         with:
           name: pspf-web-release-${{ steps.release.outputs.release_id }}
           path: .tmp/web-release
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
 

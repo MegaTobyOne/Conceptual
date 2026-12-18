@@ -867,6 +867,8 @@ These are acceptance candidates until their owning slices supply tests and actua
 6. **Deferred-scope gate**: v1.41 does not add Pub publication, calendar sync, automatic conflict resolution, notifications, Pub roster/performance-management workflows, post-quantum encrypted bundle envelopes, or new schema-bearing Explorer bundle fields.
 7. **Regression gate**: `e2e:v1.41`, `check:ux-coverage`, `check:gates`, `package:check`, `validate:debug-workspace`, `lint`, `check:release-candidate`, and `typecheck` pass.
 
+Post-quantum protection for master JSON bundles is explicitly on hold. Do not implement a post-quantum encrypted master-bundle envelope without a separate accepted decision. If revisited, design post-quantum protection for master JSON bundles as an envelope around the existing master bundle and evaluate post-quantum encrypted bundle envelopes without changing the publication contract.
+
 ### v1.42 candidate gates (T0-T2 remediation foundation)
 
 1. **Version gate**: all package versions and `PSPF_SLICE_VERSION` are `1.42.1`; `VERSION_AXES` remain `1.14.0`; no new Explorer schema directory is introduced.

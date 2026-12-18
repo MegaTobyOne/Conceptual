@@ -82,3 +82,20 @@ test("retirement release rejects merge conflict markers before replacing staging
     assert.equal(await readFile(join(staged, "sentinel"), "utf8"), "keep");
   }
 });
+
+test("web deployment uploads hidden redirect rules and verifies the retired routes", async () => {
+  const workflow = await readFile(join(repoRoot, ".github", "workflows", "web-release.yml"), "utf8");
+  const deployAction = await readFile(join(repoRoot, ".github", "actions", "ventraip-deploy", "action.yml"), "utf8");
+  assert.match(workflow, /include-hidden-files:\s*true/);
+  assert.match(
+    deployAction,
+    /required_path in index\.html pspf-retired\/index\.html \.htaccess schemas\/explorer-bundle/
+  );
+  assert.match(deployAction, /smoke_redirect "\$SITE_URL\/explorer\/"/);
+  assert.match(deployAction, /smoke_redirect "\$SITE_URL\/workbench\/"/);
+  assert.match(deployAction, /smoke_redirect "\$SITE_URL\/explorer-info\.html"/);
+  assert.match(
+    deployAction,
+    /for header in X-Content-Type-Options Referrer-Policy X-Frame-Options Permissions-Policy Content-Security-Policy/
+  );
+});

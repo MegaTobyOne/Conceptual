@@ -67,11 +67,12 @@ runs:
         : "${DOCROOT:?docroot is required}"
         : "${SITE_URL:?site_url is required}"
         : "${RELEASE_ID:?release_id is required}"
+        SITE_URL="${SITE_URL%/}"
         if [[ ! -d "$SOURCE_DIR" ]]; then
           echo "Source directory $SOURCE_DIR not found" >&2
           exit 1
         fi
-        for required_path in index.html pspf-retired/index.html schemas/explorer-bundle; do
+        for required_path in index.html pspf-retired/index.html .htaccess schemas/explorer-bundle; do
           if [[ ! -e "$SOURCE_DIR/$required_path" ]]; then
             echo "Source directory $SOURCE_DIR is missing required web artefact: $required_path" >&2
             find "$SOURCE_DIR" -maxdepth 3 -print >&2
@@ -168,9 +169,9 @@ runs:
         }
         run_remote "Create release and docroot directories" "mkdir -p \"$APP_DIR/releases/$RELEASE_ID\" \"$DOCROOT\""
         run_local "Upload release artefact" rsync -azv --delete -e "ssh $SSH_OPTS" "$SOURCE_DIR/" "$SSH_USER@$SSH_HOST:$APP_DIR/releases/$RELEASE_ID/"
-        run_remote "Verify uploaded release artefact" "test -f \"$APP_DIR/releases/$RELEASE_ID/index.html\" && test -f \"$APP_DIR/releases/$RELEASE_ID/pspf-retired/index.html\" && test -d \"$APP_DIR/releases/$RELEASE_ID/schemas/explorer-bundle\""
+        run_remote "Verify uploaded release artefact" "test -f \"$APP_DIR/releases/$RELEASE_ID/index.html\" && test -f \"$APP_DIR/releases/$RELEASE_ID/pspf-retired/index.html\" && test -f \"$APP_DIR/releases/$RELEASE_ID/.htaccess\" && test -d \"$APP_DIR/releases/$RELEASE_ID/schemas/explorer-bundle\""
         run_remote "Publish release to docroot" "set -e; cd \"$APP_DIR\"; ln -sfn \"releases/$RELEASE_ID\" current; rsync -a --delete$RSYNC_PROTECT_ARGS current/ \"$DOCROOT\"/; find \"$DOCROOT\" -type d -exec chmod 755 {} \; ; find \"$DOCROOT\" -type f -exec chmod 644 {} \;"
-        run_remote "Verify docroot artefact" "test -f \"$DOCROOT/index.html\" && test -f \"$DOCROOT/pspf-retired/index.html\" && test -d \"$DOCROOT/schemas/explorer-bundle\" && test ! -e \"$DOCROOT/explorer/index.html\" && test ! -e \"$DOCROOT/workbench/index.html\" && printf 'DOCROOT files: '; find \"$DOCROOT\" -maxdepth 2 -type f | wc -l"
+        run_remote "Verify docroot artefact" "test -f \"$DOCROOT/index.html\" && test -f \"$DOCROOT/pspf-retired/index.html\" && test -f \"$DOCROOT/.htaccess\" && test -d \"$DOCROOT/schemas/explorer-bundle\" && test ! -e \"$DOCROOT/explorer/index.html\" && test ! -e \"$DOCROOT/workbench/index.html\" && printf 'DOCROOT files: '; find \"$DOCROOT\" -maxdepth 2 -type f | wc -l"
         smoke_url() {
           local url="$1"
           local status
@@ -192,4 +193,27 @@ runs:
         smoke_url "$SITE_URL/workbench/"
         smoke_url "$SITE_URL/explorer-info.html"
         smoke_url "$SITE_URL/schemas/explorer-bundle/1.17.0/manifest.schema.json"
+        smoke_redirect() {
+          local url="$1"
+          local result
+          local status
+          local location
+          result="$(curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}\n%{redirect_url}' "$url" || true)"
+          status="${result%%$'\n'*}"
+          location="${result#*$'\n'}"
+          if [[ "$status" != "302" || "$location" != "$SITE_URL/pspf-retired/" ]]; then
+            echo "Retirement redirect failed for $url: HTTP $status, location=$location" >&2
+            exit 1
+          fi
+        }
+        smoke_redirect "$SITE_URL/explorer/"
+        smoke_redirect "$SITE_URL/workbench/"
+        smoke_redirect "$SITE_URL/explorer-info.html"
+        retirement_headers="$(curl --silent --show-error --head --max-time 30 "$SITE_URL/pspf-retired/")"
+        for header in X-Content-Type-Options Referrer-Policy X-Frame-Options Permissions-Policy Content-Security-Policy; do
+          if ! grep --ignore-case --quiet "^${header}:" <<< "$retirement_headers"; then
+            echo "Retirement security header missing: $header" >&2
+            exit 1
+          fi
+        done
         echo "Deployed release $RELEASE_ID to $SITE_URL"
